@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(MiniDB LANGUAGES CXX)
 
-add_library(minidb_core src/value.cpp src/table.cpp src/lexer.cpp src/parser.cpp src/engine.cpp)
+add_library(minidb_core src/value.cpp src/table.cpp src/lexer.cpp src/parser.cpp src/engine.cpp src/binary.cpp src/record.cpp src/page.cpp)
 target_include_directories(minidb_core PUBLIC include)
 target_compile_features(minidb_core PUBLIC cxx_std_17)
 set_target_properties(minidb_core PROPERTIES CXX_EXTENSIONS OFF)
