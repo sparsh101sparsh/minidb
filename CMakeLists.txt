@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.16)
+project(MiniDB LANGUAGES CXX)
+
+add_library(minidb_core src/value.cpp src/table.cpp)
+target_include_directories(minidb_core PUBLIC include)
+target_compile_features(minidb_core PUBLIC cxx_std_17)
+set_target_properties(minidb_core PROPERTIES CXX_EXTENSIONS OFF)
+
+add_executable(minidb src/main.cpp src/shell.cpp)
+target_link_libraries(minidb PRIVATE minidb_core)
+set_target_properties(minidb PROPERTIES CXX_EXTENSIONS OFF)
+if(MSVC)
+    target_compile_options(minidb_core PRIVATE /W4)
+    target_compile_options(minidb PRIVATE /W4)
+else()
+    target_compile_options(minidb_core PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(minidb PRIVATE -Wall -Wextra -Wpedantic)
+endif()
